@@ -1,0 +1,18 @@
+MINERVA — a local AI familiar kit
+Copyright (C) 2026 The Evening Watch / Autviam
+
+This kit is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License, version 3,
+as published by the Free Software Foundation. The full license text
+is in the file LICENSE in this kit.
+
+The license covers the code and the text. It does NOT license the
+names "Minerva" or "Vesper," the owl-and-crescent emblem, or any
+other mark of the original project. Those are covered in TRADEMARK.md.
+If you distribute a modified version of this kit, you must give your
+version a name of its own.
+
+The engine models this kit points to are separate works under their
+own licenses (Muse Glimmer is Apache 2.0, by Meta) and are not
+included in or covered by this kit's license. Download them from
+their makers.
