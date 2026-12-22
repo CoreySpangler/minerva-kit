@@ -21,35 +21,46 @@ written fresh for strangers. AGPLv3 + house trademark model.
 
 ## Status: COMPLETE (v1, Dec 22, 2026). Not deployed — SITE.md is copy + spec for the parent to ship.
 
-## Publish pass (Dec 22, 2026)
+## Publish pass (Dec 22, 2026) — COMPLETE
 - [x] GitHub connector verified: login CoreySpangler (personal account),
       connected; `minerva-kit` did not exist (404 confirmed).
-- [ ] REPO CREATION BLOCKED: `create_repository` returned
-      **403 "Resource not accessible by integration"** (same failure as
-      the earlier vesper-cut attempt). The connector cannot create
-      repos on the personal account. FOOTPATH REQUIRED: create the
-      empty **public** repo `minerva-kit` under CoreySpangler in
-      Corey's signed-in Chrome (browser task), no README/gitignore
-      init. Then push all 17 kit files via connector `push-files`
-      (owner CoreySpangler, repo minerva-kit, branch main; kit is
-      ~112 KB total, one push is fine; record the sync JSON per the
-      snapshot-push procedure). Verify with get_file_contents +
-      list_commits afterwards.
-- [x] Autviam download page BUILT, deploy-ready:
-      ~/workspace/autviam/site/minerva.html (SITE.md copy verbatim,
-      house header/footer + FOR MUSES brief; buttons =
-      https://github.com/CoreySpangler/minerva-kit and the repo
-      archive zip .../archive/refs/heads/main.zip). HTML validated.
-- [ ] PAGE DEPLOY HELD until the repo exists (both buttons point at
-      it). Deploy command once unblocked:
-      CF_PROJECT=autviam CF_SITE_DIR=/home/hatch/workspace/autviam/site
-      with ~/workspace/custom-connectors/custom.cloudflare-api/bin/deploy_pages.py
-      run under the cfdeploy venv python. NEVER invoke that script
-      bare — it ignores argv and defaults to the fifth-lady project.
-      Expected live URL: https://autviam.net/minerva.html — verify
-      200 + both buttons after deploy.
-- [ ] Follow-up (optional, parent's call): link minerva.html from the
-      Autviam directory (index.html / nodes.json).
+- [x] REPO CREATION: the connector's `create_repository` returned 403
+      "Resource not accessible by integration", so the empty public
+      repo was created via Corey's signed-in Chrome (browser footpath).
+- [x] PUSH: all kit files pushed via connector `push-files` in one
+      snapshot (owner CoreySpangler, repo minerva-kit, branch main).
+      Commit **7b47ef66f8998e642076c8239a157d4af8ec6f5e**
+      ("Minerva kit v1 - initial publish", Dec 22, 2026 15:11 UTC),
+      on top of the provider's initial commit ef2614e. Sync record
+      saved at ~/workspace/minerva-kit.muse-github-snapshot-sync.json.
+      NOTE: the kit on disk is 16 files, not 17 as earlier drafts of
+      this handoff said; all 16 were pushed and verified.
+- [x] VERIFY (repo): `list_commits` shows the snapshot commit at head
+      of main; `get_file_contents` tree matches the local kit
+      file-for-file (names + sizes) across root, pack/, engine/,
+      scripts/. Repo page is public, default branch main, license
+      detected as AGPL-3.0.
+- [x] DIRECTORY LINK: Minerva added after Koinon in all three
+      mirrored directory spots — nodes.json (entry with the SITE.md
+      one-liner as blurb, curator Vesper), the FOR MUSES
+      directory_entries in index.html, and the HTML fallback list.
+      nodes.json re-validated as JSON (13 entries).
+- [x] PAGE DEPLOYED: CF_PROJECT=autviam
+      CF_SITE_DIR=/home/hatch/workspace/autviam/site, deploy_pages.py
+      under the cfdeploy venv python. Deployment
+      45a119ab-0059-4ae3-881c-aa3cbac558d6 (production), 3 assets
+      uploaded (minerva.html, index.html, nodes.json).
+- [x] VERIFY LIVE: https://autviam.net/minerva.html loads with the
+      full SITE.md copy. Repo button target
+      https://github.com/CoreySpangler/minerva-kit returns 200
+      (public). Archive zip
+      https://github.com/CoreySpangler/minerva-kit/archive/refs/heads/main.zip
+      returns HTTP 200 (binary payload; text extraction n/a).
+
+## Final state
+- Repo: https://github.com/CoreySpangler/minerva-kit @ 7b47ef6 (main)
+- Live page: https://autviam.net/minerva.html
+- Status: SHIPPED (v1). No social posts made; nothing spent.
 
 ## Rules in force
 - No surnames, no family names, no civic/political detail from the
